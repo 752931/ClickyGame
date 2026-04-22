@@ -17,6 +17,7 @@ const scoreDisplay = document.getElementById('scoreDisplay');
 const timerDisplay = document.getElementById('timerDisplay');
 const label1 = document.getElementById('label1');
 const input1 = document.getElementById('name');
+const message = document.getElementById('message');
 
 // UI Functions & Events
 button1.addEventListener('click', () => {
@@ -67,7 +68,33 @@ function endGame() {
   button2.style.display = 'block';
 }
 
-function submitHighScore() {
-  console.log(input1.value);
-  // TODO: POST value to API from Ben.
+async function submitHighScore() {
+
+
+  try {
+    const response = await fetch("https://hooks.zapier.com/hooks/catch/8338993/ujs9jj9/",
+      {
+        method: "POST",
+        body: JSON.stringify({ name: input1.value, score: score }),
+      }
+    );
+
+    if (response.ok) {
+      message.textContent = "Your score was saved successfully!";
+    } else {
+      message.textContent = "Your score could not be saved.";
+    }
+
+    console.log(response);
+
+  } catch (error) {
+    message.textContent = "Network error. Please try again.";
+    console.error(error);
+  }
 }
+
+
+
+
+
+
